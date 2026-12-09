@@ -1,0 +1,11 @@
+<section id="models" class="dark" data-transition="fade">
+<p class="eyebrow">Machine learning</p>
+<h2 class="title">Three models power the product</h2>
+<div class="cols3">
+<div class="card rise" style="--i:0"><p class="tag">Model 1 · Regression</p><h3 class="qt" style="margin-top:12px">Salary range</h3><p class="mute" style="font-size:24px;margin-top:12px">LightGBM with conformal quantiles, trained on 759 DOU postings with a salary</p><div style="flex:1"></div><p class="m88" style="color:#FF6B47">17%</p><p style="margin-top:8px">lower error than a baseline (MAE $770 vs $926)</p><p class="mute" style="font-size:24px;margin-top:16px">The 80% range covers 80.1% of real salaries; 58% before calibration</p></div>
+<div class="card rise" style="--i:1"><p class="tag">Model 2 · Classification</p><h3 class="qt" style="margin-top:12px">Beginner classifier</h3><p class="mute" style="font-size:24px;margin-top:12px">TF-IDF and logistic regression, trained on 169k postings in two languages</p><div style="flex:1"></div><p class="m88" style="color:#FF6B47">0.92</p><p style="margin-top:8px">ROC AUC on 33,856 held-out postings</p><p class="mute" style="font-size:24px;margin-top:16px">Still 0.87 with every “junior” and “years” cue masked</p></div>
+<div class="card rise" style="--i:2"><p class="tag">Model 3 · Clustering</p><h3 class="qt" style="margin-top:12px">Job profiles</h3><p class="mute" style="font-size:24px;margin-top:12px">K-Means on IDF-weighted skill vectors, k chosen by silhouette</p><div style="flex:1"></div><p class="m88" style="color:#FF6B47">20</p><p style="margin-top:8px">profiles that recommend the next skills to learn</p><p class="mute" style="font-size:24px;margin-top:16px">Silhouette 0.16: readable profiles, not sharp boundaries</p></div>
+</div>
+<div class="foot"><p>JUNIOR COMPASS</p><p>08 / 11</p></div>
+<aside>6:00–7:15. The ML part is the core of the product. The salary model predicts a range, not one number, and we calibrated it with conformal prediction: the 80 percent range now really covers 80 percent of real salaries, up from 58. The beginner classifier reaches an AUC of 0.92, and we tested it by masking every junior or years cue: it still scores 0.87, so it is not only reading the word junior. The job profiles are twenty clusters; the quality is modest, and we say so.</aside>
+</section>

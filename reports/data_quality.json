@@ -1,0 +1,24 @@
+{
+ "djinni": {
+  "raw_rows": 169358,
+  "missing_title": 0,
+  "short_description_lt100": 4,
+  "after_filter": 169354,
+  "after_dedup": 169277,
+  "duplicates_removed": 77,
+  "missing_category": 0,
+  "missing_english_level": 17134,
+  "missing_exp_years": 0
+ },
+ "dou": {
+  "raw_rows": 4336,
+  "unique_ids": 4336,
+  "with_full_description": 4335,
+  "with_salary_text": 763,
+  "salary_parsed": 763,
+  "salary_outliers_removed": 4,
+  "salary_usable": 759,
+  "missing_published_date": 0,
+  "no_city_no_remote": 224
+ }
+}

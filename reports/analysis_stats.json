@@ -1,0 +1,575 @@
+{
+ "n_djinni": 169277,
+ "n_dou": 4336,
+ "data_quality": {
+  "djinni": {
+   "raw_rows": 169358,
+   "missing_title": 0,
+   "short_description_lt100": 4,
+   "after_filter": 169354,
+   "after_dedup": 169277,
+   "duplicates_removed": 77,
+   "missing_category": 0,
+   "missing_english_level": 17134,
+   "missing_exp_years": 0
+  },
+  "dou": {
+   "raw_rows": 4336,
+   "unique_ids": 4336,
+   "with_full_description": 4335,
+   "with_salary_text": 763,
+   "salary_parsed": 763,
+   "salary_outliers_removed": 4,
+   "salary_usable": 759,
+   "missing_published_date": 0,
+   "no_city_no_remote": 224
+  }
+ },
+ "top_skills_djinni": {
+  "English": 0.682,
+  "Communication": 0.354,
+  "JavaScript": 0.268,
+  "Agile/Scrum": 0.234,
+  "Git": 0.215,
+  "SQL": 0.184,
+  "AWS": 0.171,
+  "HTML/CSS": 0.153,
+  "React": 0.153,
+  "Python": 0.148,
+  "CI/CD": 0.146,
+  "Docker": 0.14,
+  "Java": 0.134,
+  "UI/UX": 0.131,
+  "Linux": 0.112
+ },
+ "top_skills_dou": {
+  "English": 0.614,
+  "Communication": 0.233,
+  "Python": 0.175,
+  "CI/CD": 0.133,
+  "SQL": 0.13,
+  "B2B Sales": 0.128,
+  "Git": 0.127,
+  "CRM": 0.114,
+  "Linux": 0.106,
+  "Excel": 0.096,
+  "Jira": 0.092,
+  "Teamwork": 0.092,
+  "AWS": 0.089,
+  "Docker": 0.082,
+  "JavaScript": 0.076
+ },
+ "skill_rank_spearman_djinni_vs_dou": {
+  "rho": 0.736,
+  "p": 4.2991761114186527e-17
+ },
+ "skill_trend_n": {
+  "2020_21": 74962,
+  "2023": 37049
+ },
+ "skills_growing_2020_21_to_2023": {
+  "CRM": {
+   "pp": 3.2,
+   "from": 0.053,
+   "to": 0.085,
+   "p": 3.751180742378381e-97
+  },
+  "B2B Sales": {
+   "pp": 2.9,
+   "from": 0.03,
+   "to": 0.059,
+   "p": 2.5930360167331004e-124
+  },
+  "SEO": {
+   "pp": 2.6,
+   "from": 0.027,
+   "to": 0.053,
+   "p": 1.3814081755107115e-105
+  },
+  "Figma": {
+   "pp": 2.4,
+   "from": 0.023,
+   "to": 0.047,
+   "p": 1.7990245727271243e-104
+  },
+  "Excel": {
+   "pp": 2.3,
+   "from": 0.03,
+   "to": 0.053,
+   "p": 6.480580289827242e-78
+  },
+  "PPC/Ads": {
+   "pp": 1.6,
+   "from": 0.012,
+   "to": 0.028,
+   "p": 7.044989322235638e-86
+  },
+  "Google Analytics": {
+   "pp": 1.3,
+   "from": 0.016,
+   "to": 0.029,
+   "p": 5.727364193788528e-51
+  },
+  "Photoshop": {
+   "pp": 1.3,
+   "from": 0.028,
+   "to": 0.041,
+   "p": 1.9031310313658324e-32
+  },
+  "1C/ERP": {
+   "pp": 1.3,
+   "from": 0.022,
+   "to": 0.035,
+   "p": 5.500014031506927e-35
+  },
+  "Next.js": {
+   "pp": 0.9,
+   "from": 0.007,
+   "to": 0.016,
+   "p": 1.879427770880995e-42
+  }
+ },
+ "skills_declining_2020_21_to_2023": {
+  "JavaScript": {
+   "pp": -8.7,
+   "from": 0.297,
+   "to": 0.21,
+   "p": 1.3863992586435999e-207
+  },
+  "Agile/Scrum": {
+   "pp": -8.2,
+   "from": 0.256,
+   "to": 0.174,
+   "p": 1.1989970628815411e-206
+  },
+  "English": {
+   "pp": -6.5,
+   "from": 0.702,
+   "to": 0.637,
+   "p": 3.0219993574769754e-107
+  },
+  "Java": {
+   "pp": -5.9,
+   "from": 0.151,
+   "to": 0.091,
+   "p": 8.466438307791013e-170
+  },
+  "SQL": {
+   "pp": -5.2,
+   "from": 0.202,
+   "to": 0.15,
+   "p": 1.1028766876212106e-99
+  },
+  "HTML/CSS": {
+   "pp": -5.0,
+   "from": 0.174,
+   "to": 0.124,
+   "p": 1.1905055400000694e-104
+  },
+  "Git": {
+   "pp": -4.9,
+   "from": 0.227,
+   "to": 0.178,
+   "p": 4.836052914559505e-81
+  },
+  "React": {
+   "pp": -4.9,
+   "from": 0.167,
+   "to": 0.118,
+   "p": 5.06798492198626e-103
+  },
+  "AWS": {
+   "pp": -4.4,
+   "from": 0.179,
+   "to": 0.135,
+   "p": 2.7710852793991476e-77
+  },
+  "C#": {
+   "pp": -4.1,
+   "from": 0.104,
+   "to": 0.063,
+   "p": 6.251541765547118e-113
+  }
+ },
+ "top_skill_pairs_by_lift": [
+  "Hadoop + Spark (lift 38.3, n=1254)",
+  "Scala + Spark (lift 23.4, n=1006)",
+  "Google Analytics + PPC/Ads (lift 20.5, n=1131)",
+  "Deep Learning + Machine Learning (lift 19.1, n=1416)",
+  "Laravel + Symfony (lift 18.4, n=1031)",
+  "PHP + Symfony (lift 14.6, n=2408)",
+  "Ansible + Terraform (lift 14.5, n=2667)",
+  "Figma + Photoshop (lift 14.4, n=2438)",
+  "Swift + iOS (lift 14.4, n=2809)",
+  "Laravel + PHP (lift 14.0, n=3402)",
+  "Ansible + Prometheus/Grafana (lift 13.2, n=1422)",
+  "Google Analytics + SEO (lift 12.0, n=1418)",
+  "Android + iOS (lift 11.9, n=6595)",
+  "Selenium + Test automation (lift 11.7, n=2124)",
+  "PPC/Ads + SEO (lift 11.5, n=1111)"
+ ],
+ "exp_years_pre_war_mean": 2.48,
+ "exp_years_post_war_mean": 2.7,
+ "mannwhitney_exp_pre_vs_post_p": 1.938196033460751e-200,
+ "no_exp_share_pre": 0.0478,
+ "no_exp_share_post": 0.0483,
+ "le1y_share_pre": 0.2353,
+ "le1y_share_post": 0.2205,
+ "monthly_postings_peak": {
+  "2022-01-01": 6353
+ },
+ "entry_share_overall": {
+  "djinni": 0.2426,
+  "dou": 0.1379
+ },
+ "le1y_share_overall": {
+  "djinni": 0.2281,
+  "dou": 0.1185
+ },
+ "student_mention_share": {
+  "djinni": 0.0371,
+  "dou": 0.0369
+ },
+ "djinni_no_exp_share": 0.0481,
+ "dou_entry_share_excl_military": {
+  "n": 4113,
+  "entry": 0.1118,
+  "le1y": 0.0921
+ },
+ "le1y_djinni_vs_dou_p": 3.641700757058841e-65,
+ "dou_entry_by_category_top": [
+  [
+   "Військова справа",
+   223,
+   0.619,
+   0.022
+  ],
+  [
+   "Assistant",
+   43,
+   0.372,
+   0.07
+  ],
+  [
+   "Support",
+   149,
+   0.336,
+   0.067
+  ],
+  [
+   "Hardware",
+   224,
+   0.196,
+   0.04
+  ],
+  [
+   "SysAdmin",
+   78,
+   0.192,
+   0.026
+  ],
+  [
+   "Front End",
+   33,
+   0.152,
+   0.091
+  ],
+  [
+   "Design",
+   154,
+   0.149,
+   0.032
+  ],
+  [
+   "QA",
+   159,
+   0.145,
+   0.069
+  ]
+ ],
+ "most_entry_friendly_djinni": [
+  [
+   "Technical Writing",
+   0.461
+  ],
+  [
+   "HR",
+   0.498
+  ],
+  [
+   "Sales",
+   0.51
+  ],
+  [
+   "Recruiter",
+   0.563
+  ],
+  [
+   "Support",
+   0.624
+  ],
+  [
+   "Lead Generation",
+   0.765
+  ]
+ ],
+ "english_by_entry": {
+  "basic": {
+   "false": 0.002,
+   "true": 0.007
+  },
+  "fluent": {
+   "false": 0.07,
+   "true": 0.061
+  },
+  "intermediate": {
+   "false": 0.367,
+   "true": 0.412
+  },
+  "pre": {
+   "false": 0.015,
+   "true": 0.036
+  },
+  "unknown": {
+   "false": 0.079,
+   "true": 0.172
+  },
+  "upper": {
+   "false": 0.468,
+   "true": 0.312
+  }
+ },
+ "dou_salary_published_share": 0.175,
+ "dou_salary_median_by_exp": {
+  "0": 1150.0,
+  "2": 1500.0,
+  "4": 2300.0,
+  "6": 3500.0
+ },
+ "dou_salary_median_ci95_by_exp": {
+  "0": [
+   1025.0,
+   1348.0
+  ],
+  "2": [
+   1432.0,
+   1700.0
+  ],
+  "4": [
+   2050.0,
+   2500.0
+  ],
+  "6": [
+   3250.0,
+   4500.0
+  ]
+ },
+ "dou_salary_n_by_exp": {
+  "0": 228,
+  "2": 284,
+  "4": 170,
+  "6": 77
+ },
+ "salary_published_share_by_exp": {
+  "0": 0.444,
+  "2": 0.2,
+  "4": 0.12,
+  "6": 0.078
+ },
+ "kruskal_salary_by_exp_p": 1.7844119116231495e-47,
+ "remote_vs_office": {
+  "median_remote": 2000.0,
+  "median_office": 1500.0,
+  "ci95_remote": [
+   1850.0,
+   2250.0
+  ],
+  "ci95_office": [
+   1450.0,
+   1700.0
+  ],
+  "n_remote": 256,
+  "n_office": 503,
+  "mannwhitney_p": 6.545473640693981e-08
+ },
+ "salary_by_city": [
+  [
+   "abroad / unspecified",
+   196,
+   1350.0
+  ],
+  [
+   "Львів",
+   33,
+   1550.0
+  ],
+  [
+   "Київ",
+   265,
+   1700.0
+  ],
+  [
+   "Віддалено",
+   211,
+   2000.0
+  ],
+  [
+   "Харків",
+   12,
+   2000.0
+  ]
+ ],
+ "remote_premium_within_exp": {
+  "0": {
+   "remote": 912.5,
+   "office": 1200.0,
+   "n_remote": 34,
+   "n_office": 194
+  },
+  "2": {
+   "remote": 1400.0,
+   "office": 1600.0,
+   "n_remote": 87,
+   "n_office": 197
+  },
+  "4": {
+   "remote": 2500.0,
+   "office": 2000.0,
+   "n_remote": 94,
+   "n_office": 76
+  },
+  "6": {
+   "remote": 4000.0,
+   "office": 2875.0,
+   "n_remote": 41,
+   "n_office": 36
+  }
+ },
+ "ols_r2": 0.461,
+ "skill_premium_pct": {
+  "PostgreSQL": {
+   "premium_pct": -24.615,
+   "p": 0.009
+  },
+  "REST API": {
+   "premium_pct": -20.71,
+   "p": 0.046
+  },
+  "Figma": {
+   "premium_pct": -20.506,
+   "p": 0.048
+  },
+  "Excel": {
+   "premium_pct": -14.904,
+   "p": 0.009
+  },
+  "Teamwork": {
+   "premium_pct": -13.689,
+   "p": 0.097
+  },
+  "Agile/Scrum": {
+   "premium_pct": -12.739,
+   "p": 0.237
+  },
+  "HTML/CSS": {
+   "premium_pct": -10.94,
+   "p": 0.368
+  },
+  "Jira": {
+   "premium_pct": -10.392,
+   "p": 0.209
+  },
+  "SEO": {
+   "premium_pct": -9.808,
+   "p": 0.38
+  },
+  "1C/ERP": {
+   "premium_pct": -8.774,
+   "p": 0.255
+  },
+  "B2B Sales": {
+   "premium_pct": -5.128,
+   "p": 0.464
+  },
+  "Docker": {
+   "premium_pct": -1.157,
+   "p": 0.917
+  },
+  "Linux": {
+   "premium_pct": -0.632,
+   "p": 0.93
+  },
+  "NLP": {
+   "premium_pct": -0.595,
+   "p": 0.957
+  },
+  "C++": {
+   "premium_pct": 0.754,
+   "p": 0.958
+  },
+  "CRM": {
+   "premium_pct": 1.03,
+   "p": 0.881
+  },
+  "UI/UX": {
+   "premium_pct": 1.354,
+   "p": 0.889
+  },
+  "Git": {
+   "premium_pct": 1.655,
+   "p": 0.839
+  },
+  "AWS": {
+   "premium_pct": 2.498,
+   "p": 0.84
+  },
+  "Recruiting": {
+   "premium_pct": 5.554,
+   "p": 0.626
+  },
+  "Communication": {
+   "premium_pct": 5.812,
+   "p": 0.341
+  },
+  "Azure": {
+   "premium_pct": 5.902,
+   "p": 0.666
+  },
+  "CI/CD": {
+   "premium_pct": 6.293,
+   "p": 0.565
+  },
+  "Bash": {
+   "premium_pct": 6.952,
+   "p": 0.615
+  },
+  "TypeScript": {
+   "premium_pct": 7.421,
+   "p": 0.63
+  },
+  "Python": {
+   "premium_pct": 8.624,
+   "p": 0.324
+  },
+  "JavaScript": {
+   "premium_pct": 9.135,
+   "p": 0.499
+  },
+  "Node.js": {
+   "premium_pct": 11.093,
+   "p": 0.54
+  },
+  "Machine Learning": {
+   "premium_pct": 12.7,
+   "p": 0.316
+  },
+  "SQL": {
+   "premium_pct": 27.661,
+   "p": 0.006
+  },
+  "Kubernetes": {
+   "premium_pct": 40.967,
+   "p": 0.012
+  }
+ }
+}

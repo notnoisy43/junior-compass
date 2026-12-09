@@ -1,0 +1,189 @@
+{
+ "salary": {
+  "n": 759,
+  "model_MAE_usd": 769.5887978012278,
+  "baseline_MAE_usd": 925.8801474664934,
+  "model_R2_log": 0.4117382008178472,
+  "baseline_R2_log": 0.1295208762385962,
+  "model_MAPE": 0.3889784601359097,
+  "baseline_MAPE": 0.5007249595942103,
+  "interval_80_coverage_cv": 0.5849802371541502,
+  "interval_80_median_width_usd": 1298.7301563128842,
+  "conformal_q_log": 0.20117729240261814,
+  "interval_80_coverage_cv_conformal": 0.8010540184453228,
+  "interval_80_median_width_usd_conformal": 1935.7966099567634,
+  "mae_by_exp": {
+   "0": {
+    "n": 228,
+    "model": 451.70666592630675,
+    "baseline": 610.0033763934885
+   },
+   "2": {
+    "n": 284,
+    "model": 660.295011461919,
+    "baseline": 749.3320553092898
+   },
+   "4": {
+    "n": 170,
+    "model": 967.8937576300074,
+    "baseline": 1060.8932737322816
+   },
+   "6": {
+    "n": 77,
+    "model": 1676.1435798395794,
+    "baseline": 2214.2870372341167
+   }
+  },
+  "top_features_gain": {
+   "exp_years": 0.2983,
+   "n_skills": 0.1662,
+   "category": 0.0953,
+   "title_lead": 0.0526,
+   "remote": 0.0402,
+   "city_Київ": 0.0341,
+   "skill_English": 0.033,
+   "title_junior": 0.0322,
+   "title_senior": 0.0289,
+   "skill_Python": 0.0219,
+   "skill_Excel": 0.0196,
+   "skill_Communication": 0.0191,
+   "skill_Linux": 0.013,
+   "skill_B2B Sales": 0.0127,
+   "abroad": 0.0124,
+   "skill_SEO": 0.0109,
+   "skill_C++": 0.0108,
+   "skill_CRM": 0.0104,
+   "skill_SQL": 0.0085,
+   "skill_1C/ERP": 0.0079,
+   "skill_Git": 0.0075,
+   "skill_PostgreSQL": 0.0059,
+   "skill_JavaScript": 0.0056,
+   "skill_Machine Learning": 0.0046,
+   "skill_Teamwork": 0.0039
+  }
+ },
+ "junior_classifier": {
+  "n_train": 135421,
+  "n_test": 33856,
+  "positive_share": 0.22808769058997974,
+  "roc_auc": 0.9225225610394356,
+  "f1": 0.73006462322879,
+  "report": {
+   "0": {
+    "precision": 0.9366678807009025,
+    "recall": 0.8856661819851535,
+    "f1-score": 0.9104533385780312,
+    "support": 26134.0
+   },
+   "1": {
+    "precision": 0.6732640787315473,
+    "recall": 0.7973322973322974,
+    "f1-score": 0.73006462322879,
+    "support": 7722.0
+   },
+   "accuracy": 0.8655186672967864,
+   "macro avg": {
+    "precision": 0.8049659797162249,
+    "recall": 0.8414992396587254,
+    "f1-score": 0.8202589809034107,
+    "support": 33856.0
+   },
+   "weighted avg": {
+    "precision": 0.8765897805470935,
+    "recall": 0.8655186672967864,
+    "f1-score": 0.8693096222522149,
+    "support": 33856.0
+   }
+  },
+  "top_junior_terms": [
+   "junior",
+   "trainee",
+   "intern",
+   "року",
+   "від року",
+   "year of",
+   "engineer junior",
+   "developer junior",
+   "year",
+   "researcher",
+   "рік досвіду",
+   "associate",
+   "рік",
+   "junior java",
+   "middle senior",
+   "intermediate",
+   "least year",
+   "months of",
+   "months",
+   "junior qa",
+   "from year",
+   "internship",
+   "sourcer",
+   "junior net",
+   "lead generation",
+   "specialist",
+   "місяців",
+   "coordinator",
+   "least months",
+   "developer intern"
+  ],
+  "top_senior_terms": [
+   "senior",
+   "years",
+   "років",
+   "від років",
+   "роки",
+   "least years",
+   "years of",
+   "lead",
+   "developer senior",
+   "middle",
+   "роки досвіду",
+   "years experience",
+   "engineer senior",
+   "strong",
+   "років досвід",
+   "head of",
+   "an experienced",
+   "minimum years",
+   "expert",
+   "middle manual",
+   "from years",
+   "deep",
+   "experience years",
+   "architect",
+   "менше років",
+   "product designer",
+   "streaming",
+   "upper intermediate",
+   "years in",
+   "senior front"
+  ],
+  "roc_auc_by_lang": {
+   "en": {
+    "n": 28375,
+    "auc": 0.9212967108029917
+   },
+   "uk": {
+    "n": 5481,
+    "auc": 0.9063562770678388
+   }
+  },
+  "ablation_no_explicit_cues": {
+   "roc_auc": 0.8681846654602452,
+   "f1": 0.6368433126863959
+  }
+ },
+ "profiles": {
+  "silhouette_by_k": {
+   "8": 0.10647680953926202,
+   "10": 0.11065091048029413,
+   "12": 0.13280308776490793,
+   "14": 0.13606214778581618,
+   "16": 0.14553109358838065,
+   "18": 0.1487638728634251,
+   "20": 0.16036640412504097
+  },
+  "best_k": 20
+ }
+}

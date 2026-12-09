@@ -1,0 +1,7 @@
+data/
+models/
+__pycache__/
+*.log
+.env
+final_project.pdf
+.pytest_cache/

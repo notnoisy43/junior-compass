@@ -1,0 +1,21 @@
+<section id="pipeline" class="light" data-transition="fade">
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><p class="eyebrow">The pipeline</p><h2 class="title">One command rebuilds the data lake</h2></div>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;background:#141414;color:#ECE9E1;padding:12px 20px;border-radius:8px">python src/run_all.py</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;margin-top:56px">
+<div class="stage rise" style="--i:0"><div class="stage-bar ik"></div><p class="tag">Step 1</p><h3 class="stage-h">Ingest</h3><p class="stage-p">DOU scraper with full vacancy text; Djinni export from Hugging Face</p></div>
+<div class="stage rise" style="--i:1;border-left:none"><div class="stage-bar" style="background:#B07A4A"></div><p class="tag">Bronze</p><h3 class="stage-h">Raw</h3><p class="stage-p">Data exactly as collected, partitioned by ingest date</p></div>
+<div class="stage rise" style="--i:2;border-left:none"><div class="stage-bar" style="background:#A9B2BF"></div><p class="tag">Silver</p><h3 class="stage-h">Clean</h3><p class="stage-p">Typed, deduplicated, salary in USD, 93 skill patterns, entry-level flag</p></div>
+<div class="stage rise" style="--i:3;border-left:none"><div class="stage-bar" style="background:#C9A53D"></div><p class="tag">Gold</p><h3 class="stage-h">Aggregates</h3><p class="stage-p">Skills by field, salaries, monthly trends, skill pairs</p></div>
+<div class="stage rise" style="--i:4;border-left:none"><div class="stage-bar ik"></div><p class="tag">Step 5</p><h3 class="stage-h">Serve</h3><p class="stage-p">Statistical analysis, three ML models, Streamlit app</p></div>
+</div>
+<div style="flex:1"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:64px">
+<div><p class="tag" style="color:#1E5B57">PySpark</p><p style="margin-top:8px">Skill extraction is one native Spark expression: about 16 million regex checks, no Python UDF.</p></div>
+<div><p class="tag" style="color:#1E5B57">Parquet</p><p style="margin-top:8px">Columnar files: the same lake runs on a laptop, on Databricks or on S3.</p></div>
+<div><p class="tag" style="color:#1E5B57">Data quality</p><p style="margin-top:8px">Row counts logged at every step: 169,358 raw rows, 169,277 after cleaning.</p></div>
+</div>
+<div class="foot"><p>JUNIOR COMPASS</p><p>04 / 11</p></div>
+<aside>2:00–3:00. The pipeline is a three-layer lake in Parquet: bronze keeps raw data untouched, silver is cleaned and enriched, gold holds the aggregates that feed the analysis, the models and the app. Spark does the heavy part, extracting 93 skills from 173 thousand long texts in a single native expression. One command, run_all, rebuilds everything, and a daily run adds a new DOU partition.</aside>
+</section>
