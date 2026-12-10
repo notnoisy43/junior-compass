@@ -52,14 +52,44 @@ python -m pytest tests                   # unit tests
 streamlit run app/streamlit_app.py
 ```
 
-`data/` and `models/` are not in the repository (they are large and fully reproducible), so on a fresh
-clone run `python src/run_all.py --details` once before starting the app.
+The repository ships a ready-to-use snapshot (`data/clean/dou.parquet`, `data/clean/djinni_app.parquet`, `data/gold/`,
+`models/`, about 30 MB), so the app and the CV matcher work right after `git clone`. The raw data and the full 200 MB
+Djinni table are not stored; `run_all.py` rebuilds everything and refreshes the snapshot.
 
 To build a history over time, schedule `run_all.py` daily (cron / Task Scheduler). Each run writes a new
 `ingest_date=` partition.
 
 On Windows, Spark's native Parquet writer needs `winutils.exe` (`HADOOP_HOME`). Without it the pipeline
 falls back to writing through Arrow automatically.
+
+## Try it with your own CV
+
+You need Python 3.11+ and a CV as a PDF with selectable text (not a scan). No Java, Spark or scraping is needed.
+
+```bash
+git clone <this repo> && cd <repo folder>
+python -m venv .venv
+.venv\Scripts\activate            # Windows;  macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+1. The app opens at http://localhost:8501. Go to the **CV → Top 10 jobs** tab and upload your PDF.
+2. Check the detected skills and experience level, and fix them if needed. Optionally filter by remote or city.
+3. You get the **top 10 live DOU vacancies** with a match score, the skills you already have and the ones you lack.
+4. **Skills to improve**: download one file per vacancy, or one file for all ten, with every missing skill
+   (most requested first) and free courses, a YouTube search and a Google search for each.
+5. The other tabs (market, salaries, entry-level jobs, vacancy checker, skill planner, models) work on the same snapshot.
+
+Terminal only, no browser:
+
+```bash
+python src/cv_match.py path/to/my_cv.pdf        # prints the top 10; add 0|2|4|6 to set experience years
+```
+
+Your CV is read in memory and is never uploaded anywhere. The vacancies are a snapshot from the date in
+`data/clean/` (Nov 2026). For today's vacancies run `python src/ingest_dou.py --details` and
+`python src/pipeline_spark.py` (needs Java 17+).
 
 ## Documentation
 

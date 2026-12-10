@@ -1,5 +1,9 @@
-data/
-models/
+data/*
+!data/clean/
+data/clean/*
+!data/clean/dou.parquet
+!data/clean/djinni_app.parquet
+!data/gold/
 __pycache__/
 *.log
 .env

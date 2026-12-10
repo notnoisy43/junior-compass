@@ -40,8 +40,7 @@ def extract_skills(text):
 @st.cache_data
 def load_data():
     dou = pd.read_parquet(CLEAN / "dou.parquet")
-    dj = pd.read_parquet(CLEAN / "djinni.parquet", columns=["category", "skills", "entry_level", "exp_years",
-                                                            "month", "english_level"])
+    dj = pd.read_parquet(CLEAN / "djinni_app.parquet")  # slim copy, made by the pipeline
     gold = {n: pd.read_parquet(GOLD / f"{n}.parquet") for n in
             ["skill_by_category", "djinni_monthly", "entry_by_category", "salary_by_city", "salary_by_cat_exp",
              "postings_by_city"]}

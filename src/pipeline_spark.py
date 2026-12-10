@@ -10,6 +10,7 @@ import glob
 import os
 import shutil
 
+import pandas as pd
 from pyspark.sql import DataFrame, SparkSession, Window
 from pyspark.sql import functions as F
 
@@ -17,6 +18,7 @@ from config import CLEAN, GOLD, RAW, REPORTS
 from skills import ENTRY_PATTERN, SKILLS
 
 UAH_PER_USD = 41.5  # fixed rate used to convert UAH salaries (Nov 2026 approx.)
+APP_COLS = ["category", "skills", "entry_level", "exp_years", "month", "english_level"]
 QUALITY = {}        # row counts and null shares per cleaning step -> reports/data_quality.json
 
 
@@ -50,7 +52,6 @@ def write(df: DataFrame, name: str, layer=CLEAN):
 
 
 def read_parquet(s, pattern):
-    import pandas as pd
     files = glob.glob(str(pattern))
     if os.name == "nt" and not os.environ.get("HADOOP_HOME"):
         return s.createDataFrame(pd.concat([pd.read_parquet(f) for f in files], ignore_index=True))
@@ -226,6 +227,7 @@ def main():
     print("djinni ->")
     dj = clean_djinni(s).cache()
     write(dj, "djinni")
+    pd.read_parquet(CLEAN / "djinni.parquet", columns=APP_COLS).to_parquet(CLEAN / "djinni_app.parquet", index=False)  # small, committed, used by the app
     print("dou ->")
     dou = clean_dou(s).cache()
     write(dou, "dou")
