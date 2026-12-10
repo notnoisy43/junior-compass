@@ -27,7 +27,7 @@ The app reads only the pipeline's outputs: `data/clean/*.parquet`, `data/gold/*.
 `models/*.joblib` and `reports/*.json`. It never scrapes. When `run_all.py` runs again (for example
 daily from Task Scheduler / cron), restarting the app shows the new data.
 
-## The six tabs
+## The seven tabs
 
 | Tab | What you see | Where it comes from |
 |---|---|---|
@@ -36,6 +36,7 @@ daily from Task Scheduler / cron), restarting the app shows the new data.
 | 🎓 **Entry-level jobs** | Map of all live DOU postings by city, coloured by the share open to beginners; a filterable table of live beginner postings with links; which fields hire beginners most | `gold/postings_by_city`, `clean/dou`, `gold/entry_by_category` |
 | 🔍 **Vacancy checker** | Paste any vacancy text → probability that it accepts beginners, expected salary with an 80% range, skills found, closest job profile | junior classifier, salary model, job-profile model |
 | 🧠 **Skill planner** | Pick your skills and a target field → closest job profile, estimated salary now, and the next skills to learn ranked by how often the profile asks for them, with the model's salary effect | job-profile model, salary model |
+| 📄 **CV → Top 10 jobs** | Upload a CV as PDF → skills found (editable), the 10 best-matching live DOU vacancies with links, the skills you lack for each, and a downloadable file per vacancy with free courses for those skills | `clean/dou`, skill dictionary, TF-IDF (`src/cv_match.py`) |
 | ℹ️ **Models** | Quality of each model against its baseline, error by experience level, limitations | `reports/ml_metrics.json`, `reports/figures/08_salary_model.png` |
 
 ### "Beginner" in the app
@@ -53,7 +54,9 @@ Ukrainian). The "Entry-level jobs" table has a checkbox to keep only the second,
    skills, profile.
 4. **Skill planner** → skills *Python, SQL, Git*, field *Python*, experience *< 1 year* → the
    profile and the next skills worth learning.
-5. **Models** → how much to trust the numbers above.
+5. **CV → Top 10 jobs** → upload a CV PDF: top 10 live vacancies with links; press *Download* next to one
+   to get the skills you lack for it, with free courses.
+6. **Models** → how much to trust the numbers above.
 
 ## How to read the numbers
 

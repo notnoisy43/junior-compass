@@ -16,6 +16,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from config import CLEAN, GOLD, MODELS, REPORTS  # noqa: E402
+from cv_match import cv_skills, guess_exp, learning_plan, match, pdf_to_text  # noqa: E402
 from ml import salary_features  # noqa: E402
 from skills import ENTRY_PATTERN, SKILLS  # noqa: E402
 
@@ -79,7 +80,7 @@ st.title("🧭 Junior Compass")
 st.caption(f"Ukrainian job market from {len(dj):,} Djinni postings (2020-2023) and {len(dou):,} live DOU postings "
            f"(scraped {dou['published'].max()}). Built for students looking for their first job.")
 tabs = st.tabs(["📊 Market", "💰 Salaries", "🎓 Entry-level jobs", "🔍 Vacancy checker", "🧠 Skill planner",
-                "ℹ️ Models"])
+                "📄 CV → Top 10 jobs", "ℹ️ Models"])
 
 # ------------------------------------------------------------------ market
 with tabs[0]:
@@ -240,7 +241,7 @@ with tabs[4]:
                    "what the model predicts, not a causal effect.")
 
 # ------------------------------------------------------------------ models
-with tabs[5]:
+with tabs[6]:
     s = metrics["salary"]
     j = metrics["junior_classifier"]
     st.markdown(f"""
@@ -265,3 +266,47 @@ with tabs[5]:
     st.markdown("**Limitations.** Salaries come from the ~1 in 5 DOU postings that publish one; Djinni history "
                 "ends in 2023; the skill dictionary is keyword-based and misses unusual wording. The salary "
                 "effect of a skill is a model prediction, not a causal effect.")
+
+# ------------------------------------------------------------------ CV matcher
+with tabs[5]:
+    st.subheader("Upload your CV (PDF): get the 10 best-matching live vacancies")
+    st.caption("Matches your skills and CV text against the live DOU postings. The file is processed in memory and not stored.")
+    up = st.file_uploader("CV as PDF", type="pdf")
+    if up:
+        try:
+            cv_txt = pdf_to_text(up.getvalue())
+        except Exception as ex:  # corrupt / scanned / too large PDF
+            st.error(f"Could not read this PDF: {ex}")
+            st.stop()
+        c1, c2 = st.columns([3, 1])
+        my = c1.multiselect("Skills found in your CV (edit if something is missing)", sorted(SKILLS),
+                            default=cv_skills(cv_txt))
+        exp_c = c2.select_slider("Your experience", options=list(EXP_LABEL), value=guess_exp(cv_txt),
+                                 format_func=EXP_LABEL.get, key="exp_cv")
+        f1, f2 = st.columns(2)
+        cv_remote = f1.checkbox("Remote only", key="cv_remote")
+        cv_city = f2.selectbox("City", ["Any"] + sorted({c for l in dou["cities"] for c in l}), key="cv_city")
+        if not my:
+            st.warning("No known skills found. Add some above.")
+        else:
+            res = match(cv_txt, my, exp_c, dou, 10, cv_remote, None if cv_city == "Any" else cv_city)
+            st.write(f"**Top {len(res)} vacancies** (scraped {dou['published'].max()}; a posting may be closed by now)")
+            st.dataframe(res.rename(columns={"cities_raw": "city", "salary_raw": "salary", "exp_years": "min. exp (y)",
+                                             "you_have": "you have", "you_lack": "you lack"}),
+                         width="stretch", hide_index=True,
+                         column_config={"url": st.column_config.LinkColumn("link", display_text="open"),
+                                        "match": st.column_config.ProgressColumn("match", min_value=0, max_value=100,
+                                                                                 format="%d")})
+            st.markdown("**Skills you lack, per vacancy** (download a list with free courses)")
+            for i, r in res.iterrows():
+                a, b = st.columns([4, 1])
+                a.write(f"{i + 1}. [{r['title']}]({r['url']}), {r['company']}: "
+                        f"{r['you_lack'] or 'nothing missing'}")
+                b.download_button("⬇ Download", learning_plan(res.iloc[[i]]), key=f"dl{i}",
+                                  file_name=f"skills_{i + 1}_{re.sub(r'[^A-Za-z0-9]+', '_', r['company'])[:30]}.md",
+                                  mime="text/markdown", disabled=not r["you_lack"])
+            st.download_button("⬇ Download skills I lack for all 10 + free courses (.md)", learning_plan(res),
+                               file_name="skills_to_learn.md", mime="text/markdown")
+            st.caption("Match is relative to the best result (100). It mixes idf-weighted skill overlap (60%) and "
+                       "TF-IDF similarity of your CV to the posting (40%), and is reduced for postings that ask "
+                       "for more experience than you selected.")

@@ -30,6 +30,7 @@ src/
   skills.py           skills dictionary (regex) + entry-level pattern
   pipeline_spark.py   PySpark: raw -> clean -> gold
   analysis.py         figures + statistical tests -> reports/
+  cv_match.py         CV (PDF) -> top-10 live DOU vacancies (skill idf-cosine + TF-IDF text similarity)
   ml.py               trains the 3 models -> models/, reports/ml_metrics.json
   run_all.py          end-to-end orchestration
 app/streamlit_app.py  the data product
@@ -46,6 +47,7 @@ python src/run_all.py                    # ingest + pipeline + analysis + ML (~1
 python src/run_all.py --details          # also scrape full DOU descriptions (~1.5 h, better skills/salary model)
 python src/run_all.py --skip-ingest      # rebuild everything from existing raw data
 python src/ingest_dou.py --details-only 2026-11-29   # resume fetching descriptions for a saved list
+python src/cv_match.py my_cv.pdf         # CLI: top 10 vacancies for a CV (also a tab in the app)
 python -m pytest tests                   # unit tests
 streamlit run app/streamlit_app.py
 ```

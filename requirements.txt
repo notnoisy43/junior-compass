@@ -13,3 +13,4 @@ matplotlib>=3.9
 plotly>=5.22
 streamlit>=1.40
 pytest>=8
+pypdf>=4.0

@@ -53,3 +53,19 @@ def test_every_pattern_compiles_and_is_specific():
     # no pattern should match an empty or trivial text
     assert found("") == set()
     assert found("the a and of") == set()
+
+
+def test_cv_match_ranks_relevant_job_first():
+    import pandas as pd
+    from cv_match import cv_skills, match
+    jobs = pd.DataFrame({
+        "title": ["Junior Python Developer", "Senior Java Engineer", "Sales Manager", "Python Data Analyst"],
+        "description": ["python sql django remote", "java spring kafka", "b2b sales crm", "python pandas sql"],
+        "skills": [["Python", "SQL", "Django"], ["Java", "Spring", "Kafka"], ["B2B Sales", "CRM"], ["Python", "Pandas", "SQL"]],
+        "exp_years": [0, 6, 2, 0], "entry_level": [True, False, False, True], "remote": [True] * 4,
+        "cities": [[]] * 4, "category": ["Python", "Java", "Sales", "Analyst"], "cities_raw": [""] * 4,
+        "salary_raw": [""] * 4, "published": [""] * 4, "url": ["u1", "u2", "u3", "u4"], "company": ["a"] * 4})
+    cv = "Student. I know Python, pandas and SQL."
+    assert {"Python", "Pandas", "SQL"} <= set(cv_skills(cv))
+    res = match(cv, cv_skills(cv), 0, jobs, 3)
+    assert res["url"][0] in ("u1", "u4") and "u2" not in list(res["url"][:2])
